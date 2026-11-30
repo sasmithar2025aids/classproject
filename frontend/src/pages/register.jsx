@@ -4,73 +4,42 @@ import { registerschema } from "../components/FormSchema/registerschema";
 import { useNavigate } from "react-router-dom";
 import API from "../components/FormSchema/api";
 import "../App.css";
-
 function Register() {
     const navigate = useNavigate();
-
-    const {
-        register,
-        handleSubmit,
-        formState: { errors }
-    } = useForm({
+    const{register, handleSubmit, formState:{errors}} = useForm({
         resolver: zodResolver(registerschema)
-    });
-
-    const onSubmit1 =async (data)=>{
+    })
+    const onSubmit =async (data)=>{
         console.log(data)
         try{
             const response = await API.post("api/users/register", data)
-            console.log(response)
-            if(Response.data.success===true){
+            
+            if(response.data.success===true){
                 alert("Registration successful")
                 navigate("/login")
+            }else {
+                console.log(data)
             }
         }
         catch(error){
-            console.log(error)
+            console.log(error.response.data)
         }
 
     }
-
-
-    return (
-        <div className="login-container">
-            <form className="login-form" onSubmit={handleSubmit(onSubmit1)}>
-                <h2>Register</h2>
-                <p>Create Your Account</p>
-
-                <input
-                    type="text"
-                    placeholder="Enter your name"
-                    {...register("name")}
-                />
-                <p>{errors.name?.message}</p>
-
-                <input
-                    type="email"
-                    placeholder="Enter your email"
-                    {...register("email")}
-                />
-                <p>{errors.email?.message}</p>
-
-                <input
-                    type="password"
-                    placeholder="Enter your password"
-                    {...register("password")}
-                />
-                <p>{errors.password?.message}</p>
-
-                <input
-                    type="number"
-                    placeholder="Enter your age"
-                    {...register("age")}
-                />
-                <p>{errors.age?.message}</p>
-
-                <button type="submit">Register.</button>
-            </form>
-        </div>
+    return(
+        <>
+            <form onSubmit={handleSubmit(onSubmit)}>
+            <input type="text" placeholder="Enter your name:" {...register("name")}/>
+            <p>{errors.name?.message}</p>
+            <input type="email" placeholder="Enter your email:" {...register("email")}/>
+            <p>{errors.email?.message}</p>
+            <input type="password" placeholder="Enter your password:" {...register("password")}/>
+            <p>{errors.password?.message}</p>
+            <input type="number" placeholder="Enter your age:" {...register("age")}/>
+            <p>{errors.age?.message}</p>
+            <button type="submit">Register</button>
+        </form>
+        </>
     );
 }
-
 export default Register;
