@@ -1,65 +1,54 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import API from "../components/FormSchema/api";
 import "../App.css";
+import { email } from "zod";
 
 function Login() {
   const location = useLocation();
-  const navigate = useNavigate();
 
   const [logindata, setLogindata] = useState({
-    username: "",
+    email: "",
     password: ""
   });
 
+  const navigate = useNavigate();
+
   function handlechange(e) {
+    e.preventDefault();
     setLogindata({
       ...logindata,
       [e.target.name]: e.target.value
     });
   }
 
-  function formsubmit(e) {
+  const formsubmit = async(e) => {
     e.preventDefault();
 
-    const registerdata = location.state;
+    try {
+        const response = await API.post("/api/users/login", logindata);
 
-    if (
-      registerdata &&
-      logindata.username === registerdata.name &&
-      logindata.password === registerdata.password
-    ) {
-      alert("Login successful");
-      navigate("/dashboard", { state: logindata });
-    } else {
-      alert("Invalid credentials");
+        if(response.data.success === true) {
+            alert("Login successful");
+            navigate("/dashboard", {state: response.data.message});
+        }
+
+    } catch(error) {
+        console.log(error);
     }
-  }
-
+}
   return (
-    <div className="login-container">
-      <form className="login-form" onSubmit={formsubmit}>
-        <h2>Login</h2>
-        <p>Welcome Back!</p>
-
-        <input
-          type="text"
-          placeholder="Username"
-          required
-          name="username"
-          onChange={handlechange}
-        />
-
-        <input
-          type="password"
-          placeholder="Password"
-          required
-          name="password"
-          onChange={handlechange}
-        />
-
-        <button type="submit">Sign In</button>
-      </form>
-    </div>
+    <>
+      <div className="login-container">
+        <form className="login-form" onSubmit={formsubmit}>
+          <h2>Login</h2>
+          <p>Welcome Back!</p>
+          <input type="email" placeholder="Enter your email" required name="email" onChange={handlechange} />
+          <input type="password" placeholder="Enter your password" required name="password" onChange={handlechange} />
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </>
   );
 }
 
