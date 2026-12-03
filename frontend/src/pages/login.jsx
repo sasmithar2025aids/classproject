@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import API from "../components/FormSchema/api";
 import "../App.css";
+import { jwtDecode } from "jwt-decode";
 function Login() {
   // const[email, setEmail] = useState("");
   // const[password, setPassword] = useState("");
@@ -19,18 +20,36 @@ function Login() {
   })
   }
   const formsubmit = async(e) => {
-    //const registerdata = location.state
     e.preventDefault();
     try{
-      const response = await API.post("api/users/login", logindata) 
-      if(response.data.success===true){
-        localStorage.setItem("token", response.data.token)
-        alert("Login successful");
-        navigate("/dashboard", {state: response.data.user})}
-      }catch(error){
+        const response = await API.post("/api/auth/login", logindata)
+
+        if(response.data.success === true){
+            localStorage.setItem("token", response.data.token)
+
+            const decode = jwtDecode(response.data.token)
+            console.log(decode)
+
+            if(decode.role == "admin"){
+                alert("Login successful");
+                navigate("/adminlayout/dashboard", {
+                    state: response.data.user
+                })
+            }else{
+                alert("Login successful");
+                navigate("/dashboard", {
+                    state: response.data.user
+                })
+            }
+        }
+    }catch(error){
+    if(error.response){
         console.log(error.response.data)
-      }
+    }else{
+        console.log(error.message)
     }
+}
+}
     
   
   return (
@@ -41,6 +60,7 @@ function Login() {
     <button type="submit" onClick={() => print()}>Submit</button>
     */}
     <form onSubmit={formsubmit}>
+      <h2>Login</h2>
       <input type="email" placeholder="Enter your email" required name="email" onChange={handlechange} />
       <input type="password" placeholder="Enter your password" required name="password" onChange={handlechange} />
       <button type="submit">Submit</button> 
@@ -48,4 +68,4 @@ function Login() {
     </>
     );
 }
-export default Login
+export default Login;
