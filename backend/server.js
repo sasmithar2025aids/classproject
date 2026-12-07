@@ -6,10 +6,11 @@ dotenv.config()
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
+const limiter = require("./middleware/ratelimitmiddleware")
 const app = express()
 connectDB()
 const allowedorigins = [
-    "http://localhost:5174" ,
+    "http://localhost:5173" ,
 ]
 const corsOptions = {
     origin: function(origin, callback){
@@ -27,8 +28,9 @@ const corsOptions = {
 }
 app.use(cors(corsOptions))
 app.use(express.json())
-app.use("/api/auth", authRoutes)
-app.use("/api/users", userRoutes)
+app.use(limiter)
+app.use("/api/auth", limiter, authRoutes)
+app.use("/api/users", limiter, userRoutes)
 app.use(errormiddleware)
 
 
