@@ -14,12 +14,11 @@ function Dashboard() {
     },[])
     const checkendpoint = async () => {
       const response = await API.get("/api/get");
-      console.log(response.data)
+      console.log(response.data);
     }
     return (
         <>
           <div>{userData.username}</div>
-          <div>{userData.password}</div>
           <button onClick = {checkendpoint}>Click</button>
         </>
     );
