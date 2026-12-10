@@ -9,9 +9,10 @@ const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
+const taskRoutes = require("./routes/taskRoutes");
 const app = express()
 const allowedorigins = [
-    "http://localhost:5173",
+    "http://localhost:5174",
     "https://classproject-omega.vercel.app"
 ]
 const corsOptions = {
@@ -33,6 +34,7 @@ app.use(express.json())
 app.use(limiter)
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/tasks", taskRoutes);
 app.use(errormiddleware)
 app.get("/api/get", (req, res) => {
     res.status(200).json({
