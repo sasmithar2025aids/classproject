@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import API from "../components/api";
 
@@ -13,6 +12,7 @@ function Tasks() {
 
     const [editId, setEditId] = useState(null);
     const [error, setError] = useState("");
+    const [deletingId, setDeletingId] = useState(null);
 
     const token = localStorage.getItem("token");
 
@@ -129,7 +129,11 @@ function Tasks() {
     // DELETE TASK
     const handleDelete = async (taskId) => {
 
+        if (deletingId !== null) return;
+
         try {
+
+            setDeletingId(taskId);
 
             await API.delete(
                 `/api/tasks/${taskId}`,
@@ -141,6 +145,8 @@ function Tasks() {
         } catch (error) {
             console.log(error.response?.data);
             setError("Unable to delete task");
+        } finally {
+            setDeletingId(null);
         }
 
     };
@@ -235,8 +241,9 @@ function Tasks() {
                                 <button
                                     className="delete-btn"
                                     onClick={() => handleDelete(task._id)}
+                                    disabled={deletingId !== null}
                                 >
-                                    Delete
+                                    {deletingId === task._id ? "Deleting..." : "Delete"}
                                 </button>
 
                             </div>

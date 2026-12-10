@@ -12,7 +12,7 @@ const limiter = require("./middleware/ratelimitmiddleware")
 const taskRoutes = require("./routes/taskRoutes");
 const app = express()
 const allowedorigins = [
-    "http://localhost:5174",
+    "http://localhost:5173",
     "https://classproject-omega.vercel.app"
 ]
 const corsOptions = {
