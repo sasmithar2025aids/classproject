@@ -298,3 +298,143 @@ form p {
   text-align: center;
   color: red;
 }
+/* TEAM PAGE DESIGN */
+
+.team-page {
+  min-height: 100vh;
+  padding: 25px;
+  background-color: #f2f4f8;
+  font-family: Arial, sans-serif;
+}
+
+.team-page h2 {
+  text-align: center;
+  color: #333;
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* TEAM FORM */
+
+.team-page .team-form {
+  width: 400px;
+  max-width: 100%;
+  padding: 25px;
+  margin: 25px auto;
+  background-color: white;
+  border-radius: 10px;
+  text-align: left;
+  box-shadow: 0 2px 8px lightgray;
+  box-sizing: border-box;
+}
+
+.team-page .team-form input[type="text"],
+.team-page .team-form select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+.team-page .team-form label {
+  display: block;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* TEAM MEMBERS CHECKBOX */
+
+.team-page .team-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin: 8px 0;
+  background-color: #f2f4f8;
+  border-radius: 5px;
+  color: #333;
+}
+
+.team-page .team-member input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  accent-color: #6c63ff;
+  cursor: pointer;
+}
+
+/* CREATE TEAM BUTTON */
+
+.team-page .team-form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background-color: #6c63ff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.team-page .team-form button:hover {
+  background-color: #5148d8;
+}
+
+/* TEAM LIST */
+
+.team-page .team-list {
+  padding: 10px;
+}
+
+.team-page .team-list h3 {
+  color: #333;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* TEAM CARD */
+
+.team-page .team-card {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px lightgray;
+}
+
+.team-page .team-card h4 {
+  color: #6c63ff;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.team-page .team-card p {
+  color: #555;
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.team-page .team-card .team-member-name {
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 5px;
+  background-color: #eeecff;
+  color: #5148d8;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* ERROR MESSAGE */
+
+.team-page .team-error {
+  text-align: center;
+  color: red;
+}
